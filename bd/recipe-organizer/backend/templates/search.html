@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Recipes</title>
+</head>
+<body>
+    <h1>Search Recipes</h1>
+    <form action="{{ url_for('search') }}" method="get">
+        <label for="tag">Tag:</label>
+        <input type="text" id="tag" name="tag"><br><br>
+        <label for="ingredient">Ingredient:</label>
+        <input type="text" id="ingredient" name="ingredient"><br><br>
+        <button type="submit">Search</button>
+    </form>
+    {% if tag or ingredient %}
+    <h2>Search Results</h2>
+    <ul>
+        {% for recipe in recipes %}
+        <li>
+            <h3>{{ recipe.name }}</h3>
+            <p><strong>Ingredients:</strong> {{ recipe.ingredients | join(', ') }}</p>
+            <p><strong>Tags:</strong> {{ recipe.tags | join(', ') }}</p>
+            <p><strong>Instructions:</strong> {{ recipe.instructions }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>

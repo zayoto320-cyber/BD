@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Recipe</title>
+</head>
+<body>
+    <h1>Add Recipe</h1>
+    <form action="{{ url_for('add_recipe') }}" method="post">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+        <label for="ingredients">Ingredients (comma separated):</label><br>
+        <input type="text" id="ingredients" name="ingredients" required><br><br>
+        <label for="tags">Tags (comma separated):</label><br>
+        <input type="text" id="tags" name="tags" required><br><br>
+        <label for="instructions">Instructions:</label><br>
+        <textarea id="instructions" name="instructions" required></textarea><br><br>
+        <button type="submit">Add Recipe</button>
+    </form>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>
